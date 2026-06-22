@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Chicago Office | Sterling &amp; Voss Family Law</title>
+    <meta
+      name="description"
+      content="Tour the Sterling &amp; Voss Family Law office at 233 N Wabash Ave in Chicago's Loop — a calm, private suite designed to put clients at ease during difficult moments."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      /* Gallery-specific styles */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      @media (max-width: 768px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 6px;
+        box-shadow: 0 4px 16px rgba(13, 34, 64, 0.12);
+        cursor: pointer;
+        background: #1a2f4a;
+      }
+      .gallery-item:focus {
+        outline: 3px solid var(--color-gold);
+        outline-offset: 2px;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        display: block;
+        transition:
+          transform 0.35s ease,
+          opacity 0.35s ease;
+      }
+      .gallery-item:hover img,
+      .gallery-item:focus img {
+        transform: scale(1.04);
+        opacity: 0.88;
+      }
+      .gallery-item__caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(13, 34, 64, 0.82));
+        color: #f7f5f0;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 1.5rem 0.75rem 0.6rem;
+        pointer-events: none;
+      }
+      .gallery-item__zoom-icon {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.6rem;
+        width: 32px;
+        height: 32px;
+        background: rgba(184, 154, 78, 0.88);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .gallery-item__zoom-icon svg {
+        fill: #fff;
+        width: 18px;
+        height: 18px;
+      }
+      .gallery-item:hover .gallery-item__zoom-icon,
+      .gallery-item:focus .gallery-item__zoom-icon {
+        opacity: 1;
+      }
+
+      /* Lightbox */
+      .lightbox-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 20, 38, 0.94);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+      .lightbox-overlay.is-active {
+        display: flex;
+      }
+      .lightbox-inner {
+        position: relative;
+        max-width: 900px;
+        width: 100%;
+      }
+      .lightbox-inner img {
+        width: 100%;
+        height: auto;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 6px;
+        display: block;
+      }
+      .lightbox-caption {
+        color: rgba(247, 245, 240, 0.85);
+        font-size: 0.9rem;
+        text-align: center;
+        margin-top: 0.75rem;
+        font-weight: 600;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: -2.5rem;
+        right: 0;
+        background: none;
+        border: none;
+        color: #f7f5f0;
+        font-size: 2rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        transition: color 0.2s;
+      }
+      .lightbox-close:hover,
+      .lightbox-close:focus {
+        color: var(--color-gold);
+        outline: 2px solid var(--color-gold);
+      }
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(184, 154, 78, 0.82);
+        border: none;
+        color: #fff;
+        font-size: 1.5rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .lightbox-nav:hover,
+      .lightbox-nav:focus {
+        background: var(--color-gold);
+        outline: 2px solid #fff;
+      }
+      .lightbox-nav--prev {
+        left: -3.5rem;
+      }
+      .lightbox-nav--next {
+        right: -3.5rem;
+      }
+      @media (max-width: 600px) {
+        .lightbox-nav--prev {
+          left: -1rem;
+        }
+        .lightbox-nav--next {
+          right: -1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <div class="nav-inner">
+        <a
+          href="index.html"
+          class="nav-logo"
+          aria-label="Sterling &amp; Voss Family Law – Home"
+        >
+          <span class="nav-logo__name">Sterling &amp; Voss</span>
+          <span class="nav-logo__tagline">Family Law</span>
+        </a>
+        <nav class="nav-menu" aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html" aria-current="page">Our Office</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a href="contact.html#consultation" class="btn btn--gold btn--sm"
+              >Schedule Consultation</a
+            >
+          </div>
+        </nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+        <nav aria-label="Mobile navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Our Office</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="drawer-cta">
+          <a href="contact.html#consultation" class="btn btn--gold btn--full"
+            >Schedule Free Consultation</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- PAGE HERO -->
+      <section class="page-hero" aria-labelledby="gallery-hero-heading">
+        <div class="page-hero__inner">
+          <div class="page-hero__accent" aria-hidden="true"></div>
+          <span class="section-label">Chicago's Loop</span>
+          <h1 id="gallery-hero-heading">Our Office</h1>
+          <p class="page-hero__sub">
+            <em
+              >A place that feels as calm as we hope you'll feel leaving it.</em
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- INTRO -->
+      <section
+        class="section section--white"
+        aria-labelledby="office-intro-heading"
+      >
+        <div class="container container--narrow text-center">
+          <span class="section-label">Suite 1400</span>
+          <h2 id="office-intro-heading">Designed with You in Mind</h2>
+          <p style="max-width: 660px; margin: 0 auto 1rem">
+            Our practice is located on the 18th floor at 233 N Wabash Avenue, in
+            the heart of Chicago's Loop — steps from the L, convenient to the
+            Metra stations, and walking distance from the Daley Center
+            courthouse. The location is intentional: we wanted a space that was
+            genuinely accessible to the clients and communities we serve.
+          </p>
+          <p style="max-width: 660px; margin: 0 auto 1rem">
+            The office itself was designed to feel warm and private, not
+            intimidating. You won't find marble columns or hushed, formal
+            reception halls here. You will find comfortable seating, natural
+            light, a dedicated consultation suite where your conversations
+            remain completely confidential, and a team of people who will
+            remember your name. Every design decision — from the furniture to
+            the floor plan — was made with the goal of making the most difficult
+            conversations in your life a little easier to have.
+          </p>
+          <p style="max-width: 660px; margin: 0 auto">
+            We believe where you meet your lawyer matters. Come visit us.
+          </p>
+        </div>
+      </section>
+
+      <!-- PHOTO GALLERY -->
+      <section class="section section--gray" aria-labelledby="photos-heading">
+        <div class="container">
+          <div class="text-center" style="margin-bottom: 2rem">
+            <span class="section-label">Photo Tour</span>
+            <h2 id="photos-heading">Take a Look Around</h2>
+            <p class="section-subtitle">
+              Click any image to view it full size.
+            </p>
+          </div>
+
+          <div
+            class="gallery-grid"
+            role="list"
+            aria-label="Office photo gallery"
+            id="gallery-grid"
+          >
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="0"
+              data-src="./images/ohioduidefense-courtroom-144091_1920.jpg"
+              data-caption="Building Exterior — 233 N Wabash Ave"
+              aria-label="View photo: Building Exterior — 233 N Wabash Ave"
+            >
+              <img
+                src="./images/ohioduidefense-courtroom-144091_1920.jpg"
+                alt="Building exterior of 233 N Wabash Ave, the home of Sterling &amp; Voss Family Law"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">
+                Building Exterior — 233 N Wabash Ave
+              </div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="1"
+              data-src="./images/advogadoaguilar-right-4703937_1920.jpg"
+              data-caption="Reception &amp; Waiting Area"
+              aria-label="View photo: Reception and Waiting Area"
+            >
+              <img
+                src="./images/advogadoaguilar-right-4703937_1920.jpg"
+                alt="The welcoming reception and waiting area at Sterling &amp; Voss Family Law"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">
+                Reception &amp; Waiting Area
+              </div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="2"
+              data-src="./images/advogadoaguilar-right-4703943_1920.jpg"
+              data-caption="Main Conference Room"
+              aria-label="View photo: Main Conference Room"
+            >
+              <img
+                src="./images/advogadoaguilar-right-4703943_1920.jpg"
+                alt="The main conference room used for client meetings and negotiation sessions"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">Main Conference Room</div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="3"
+              data-src="./images/joergelman-bookcase-335849_1920.jpg"
+              data-caption="Private Consultation Suite"
+              aria-label="View photo: Private Consultation Suite"
+            >
+              <img
+                src="./images/joergelman-bookcase-335849_1920.jpg"
+                alt="A private consultation suite designed for confidential attorney-client conversations"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">
+                Private Consultation Suite
+              </div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="4"
+              data-src="./images/turek90-ai-generated-8679746_1920.jpg"
+              data-caption="Attorney Margaret Sterling"
+              aria-label="View photo: Attorney Margaret Sterling"
+            >
+              <img
+                src="./images/turek90-ai-generated-8679746_1920.jpg"
+                alt="Attorney Margaret L. Sterling, founding partner of Sterling &amp; Voss Family Law"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">
+                Attorney Margaret Sterling
+              </div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="5"
+              data-src="./images/succo-hammer-620011_1920.jpg"
+              data-caption="Attorney David Voss"
+              aria-label="View photo: Attorney David Voss"
+            >
+              <img
+                src="./images/succo-hammer-620011_1920.jpg"
+                alt="Attorney David H. Voss, partner at Sterling &amp; Voss Family Law"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">Attorney David Voss</div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="6"
+              data-src="./images/jessica45-lady-justice-2388500_1920.jpg"
+              data-caption="Library &amp; Research Room"
+              aria-label="View photo: Library and Research Room"
+            >
+              <img
+                src="./images/jessica45-lady-justice-2388500_1920.jpg"
+                alt="The firm's law library and research room stocked with Illinois family law resources"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">
+                Library &amp; Research Room
+              </div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="7"
+              data-src="./images/momagic-courtroom-8749994_1920.png"
+              data-caption="View of the Chicago Loop"
+              aria-label="View photo: View of the Chicago Loop from the office"
+            >
+              <img
+                src="./images/momagic-courtroom-8749994_1920.png"
+                alt="Panoramic view of the Chicago Loop skyline as seen from Suite 1400"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">View of the Chicago Loop</div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              class="gallery-item"
+              role="listitem"
+              tabindex="0"
+              data-index="8"
+              data-src="./images/espartgraphic-office-2820890_1920.jpg"
+              data-caption="Client Lounge"
+              aria-label="View photo: Client Lounge"
+            >
+              <img
+                src="./images/espartgraphic-office-2820890_1920.jpg"
+                alt="The client lounge — a comfortable, private space for clients waiting for their appointments"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+              <div class="gallery-item__caption">Client Lounge</div>
+              <div class="gallery-item__zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- /.gallery-grid -->
+        </div>
+      </section>
+
+      <!-- LIGHTBOX OVERLAY -->
+      <div
+        class="lightbox-overlay"
+        id="lightbox-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Photo lightbox"
+        aria-hidden="true"
+      >
+        <div class="lightbox-inner">
+          <button
+            class="lightbox-close"
+            id="lightbox-close"
+            aria-label="Close photo lightbox"
+          >
+            &times;
+          </button>
+          <button
+            class="lightbox-nav lightbox-nav--prev"
+            id="lightbox-prev"
+            aria-label="Previous photo"
+          >
+            &#8592;
+          </button>
+          <button
+            class="lightbox-nav lightbox-nav--next"
+            id="lightbox-next"
+            aria-label="Next photo"
+          >
+            &#8594;
+          </button>
+          <img id="lightbox-img" src="" alt="" />
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+      </div>
+
+      <!-- VISIT CTA -->
+      <section class="cta-banner" aria-labelledby="gallery-cta-heading">
+        <div class="container">
+          <h2 id="gallery-cta-heading">Ready to Visit Us?</h2>
+          <p>
+            Schedule your free 30-minute consultation. Our team is ready to
+            welcome you to Suite 1400 — or to connect by phone if that's more
+            convenient for you right now.
+          </p>
+          <a href="contact.html#consultation" class="btn btn--navy btn--lg"
+            >Schedule Your Free Consultation</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-col footer-col--brand">
+          <a href="index.html" class="footer-logo"
+            >Sterling &amp; Voss<br /><span>Family Law</span></a
+          >
+          <p>
+            Compassionate, experienced family law representation for
+            Chicago-area residents navigating life's most difficult transitions.
+          </p>
+          <ul class="footer-contact" aria-label="Contact information">
+            <li><a href="tel:+13125550198">(312) 555-0198</a></li>
+            <li>
+              <a href="mailto:intake@sterlingvosslaw.com"
+                >intake@sterlingvosslaw.com</a
+              >
+            </li>
+            <li>233 N Wabash Ave, Suite 1400<br />Chicago, IL 60601</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About the Firm</a></li>
+              <li><a href="services.html">Practice Areas</a></li>
+              <li><a href="gallery.html">Our Office</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="contact.html#consultation">Free Consultation</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h4>Practice Areas</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="services.html#divorce">Divorce &amp; Separation</a>
+            </li>
+            <li><a href="services.html#custody">Child Custody</a></li>
+            <li><a href="services.html#support">Child Support</a></li>
+            <li><a href="services.html#mediation">Mediation</a></li>
+            <li><a href="services.html#prenup">Prenuptial Agreements</a></li>
+            <li><a href="services.html#adoption">Adoption</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Office Hours</h4>
+          <ul class="footer-hours">
+            <li><span>Mon – Fri</span> 8:00 am – 6:00 pm</li>
+            <li><span>Saturday</span> By appointment</li>
+            <li><span>Sunday</span> Closed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >&copy; 2025 Sterling &amp; Voss Family Law, LLC. All rights
+          reserved.</span
+        >
+        <span
+          >Attorney advertising. Prior results do not guarantee a similar
+          outcome.</span
+        >
+        <span>233 N Wabash Ave, Suite 1400, Chicago, IL 60601</span>
+      </div>
+    </footer>
+    <a
+      href="contact.html#consultation"
+      class="sticky-cta btn btn--gold"
+      id="sticky-cta"
+      aria-label="Schedule a free consultation"
+    >
+      Schedule Free Consultation
+    </a>
+    <script src="js/script.js"></script>
+    <script>
+      (function () {
+        var overlay = document.getElementById("lightbox-overlay");
+        var lightboxImg = document.getElementById("lightbox-img");
+        var lightboxCaption = document.getElementById("lightbox-caption");
+        var closeBtn = document.getElementById("lightbox-close");
+        var prevBtn = document.getElementById("lightbox-prev");
+        var nextBtn = document.getElementById("lightbox-next");
+        var items = document.querySelectorAll(".gallery-item");
+        var currentIndex = 0;
+        var lastFocused = null;
+
+        function openLightbox(index) {
+          currentIndex = index;
+          var item = items[index];
+          lightboxImg.src = item.getAttribute("data-src");
+          lightboxImg.alt = item.querySelector("img").alt;
+          lightboxCaption.textContent = item.getAttribute("data-caption");
+          overlay.classList.add("is-active");
+          overlay.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function closeLightbox() {
+          overlay.classList.remove("is-active");
+          overlay.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          if (lastFocused) lastFocused.focus();
+        }
+
+        function showPrev() {
+          currentIndex = (currentIndex - 1 + items.length) % items.length;
+          var item = items[currentIndex];
+          lightboxImg.src = item.getAttribute("data-src");
+          lightboxImg.alt = item.querySelector("img").alt;
+          lightboxCaption.textContent = item.getAttribute("data-caption");
+        }
+
+        function showNext() {
+          currentIndex = (currentIndex + 1) % items.length;
+          var item = items[currentIndex];
+          lightboxImg.src = item.getAttribute("data-src");
+          lightboxImg.alt = item.querySelector("img").alt;
+          lightboxCaption.textContent = item.getAttribute("data-caption");
+        }
+
+        items.forEach(function (item, idx) {
+          item.addEventListener("click", function () {
+            lastFocused = item;
+            openLightbox(idx);
+          });
+          item.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              lastFocused = item;
+              openLightbox(idx);
+            }
+          });
+        });
+
+        closeBtn.addEventListener("click", closeLightbox);
+        prevBtn.addEventListener("click", showPrev);
+        nextBtn.addEventListener("click", showNext);
+
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) closeLightbox();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (!overlay.classList.contains("is-active")) return;
+          if (e.key === "Escape") closeLightbox();
+          if (e.key === "ArrowLeft") showPrev();
+          if (e.key === "ArrowRight") showNext();
+        });
+      })();
+    </script>
+  </body>
+</html>
